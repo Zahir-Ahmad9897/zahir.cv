@@ -3,23 +3,65 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* ==========================================================================
+       LIGHT THEME VARIABLES (Warm Editorial Luxury - Aligned with reference image)
+       Edit any value here to customize the global palette in one place!
+       ========================================================================== */
+    --color-alabaster: 250 248 245;  /* #FAF8F5 Main page background */
+    --color-cream: 243 239 230;      /* #F3EFE6 Warm section / pill container */
+    --color-ivory: 255 255 255;      /* #FFFFFF Card, modal & section surface */
+    --color-sand: 230 225 214;       /* #E6E1D6 Clean luxury border lines */
+    --color-ink: 24 24 27;           /* #18181B High-contrast text & primary buttons */
+    --color-muted: 87 83 78;         /* #57534E Editorial secondary body text */
+    --color-gold-rgb: 180 138 78;    /* #B48A4E Warm gold accent */
+    --color-gold-dark-rgb: 150 112 56; /* #967038 Deep gold for badges & contrast */
+    --color-obsidian: 17 17 17;      /* #111111 Deep dark contrast for footer */
+
+    --hero-radial-start: #EFE8D8;
+    --hero-radial-end: #FAF8F5;
+    --shadow-color: 24 24 27;
+  }
+
+  .dark {
+    /* ==========================================================================
+       DARK THEME VARIABLES (Deep Obsidian Gold - High-End Luxury Dark Aesthetic)
+       Edit any value here to customize the dark palette in one place!
+       ========================================================================== */
+    --color-alabaster: 15 15 18;     /* #0F0F12 Deep rich background */
+    --color-cream: 23 23 28;         /* #17171C Elevated container surface */
+    --color-ivory: 29 29 36;         /* #1D1D24 Card, modal & section surface */
+    --color-sand: 45 45 55;          /* #2D2D37 Subtle dark borders */
+    --color-ink: 244 244 246;        /* #F4F4F6 Crisp primary typography */
+    --color-muted: 161 161 170;      /* #A1A1AA Clear secondary typography */
+    --color-gold-rgb: 212 175 55;    /* #D4AF37 Radiant luxury gold */
+    --color-gold-dark-rgb: 229 190 77; /* #E5BE4D High-legibility gold accent */
+    --color-obsidian: 9 9 11;        /* #09090B Deepest backdrop and footer */
+
+    --hero-radial-start: #242017;
+    --hero-radial-end: #0F0F12;
+    --shadow-color: 0 0 0;
+  }
+
   html {
     scroll-behavior: smooth;
-    background-color: #FAF8F5;
-    color: #18181B;
+    background-color: rgb(var(--color-alabaster));
+    color: rgb(var(--color-ink));
   }
 
   body {
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   ::selection {
-    background-color: #B48A4E;
+    background-color: rgb(var(--color-gold-rgb));
     color: #FFFFFF;
   }
 }
 
 .hero-radial {
-  background: radial-gradient(circle at 75% 40%, #EFE8D8 0%, #FAF8F5 62%);
+  background: radial-gradient(circle at 75% 40%, var(--hero-radial-start) 0%, var(--hero-radial-end) 62%);
+  transition: background 0.4s ease;
 }

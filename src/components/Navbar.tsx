@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Menu, Sparkles, X } from 'lucide-react';
+import ThemeToggle from '@/components/ThemeToggle';
 
 interface NavbarProps {
   onOpenAgent: () => void;
@@ -34,13 +35,17 @@ export default function Navbar({ onOpenAgent }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          {/* Theme switcher */}
+          <ThemeToggle />
+
           <button
             onClick={onOpenAgent}
             className="inline-flex items-center gap-2 rounded-full border border-ink bg-ink px-4 py-2 text-xs font-medium tracking-wide text-ivory transition hover:border-gold hover:bg-gold"
           >
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Ask AI Agent</span>
+            <Sparkles className="h-3.5 w-3.5 text-gold" />
+            <span className="hidden sm:inline">Ask AI Agent</span>
+            <span className="sm:hidden">Ask AI</span>
           </button>
 
           {/* Mobile hamburger */}
