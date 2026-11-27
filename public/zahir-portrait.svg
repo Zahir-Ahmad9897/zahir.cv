@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#F3EFE6"/>
+  <circle cx="200" cy="180" r="90" fill="#E6E1D6"/>
+  <ellipse cx="200" cy="420" rx="130" ry="90" fill="#E6E1D6"/>
+  <circle cx="200" cy="170" r="72" fill="#D4C9B4"/>
+  <text x="200" y="490" font-family="Georgia, serif" font-size="14" fill="#B48A4E" text-anchor="middle" font-style="italic">Zahir Ahmad</text>
+</svg>

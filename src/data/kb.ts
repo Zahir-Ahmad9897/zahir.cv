@@ -411,20 +411,20 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
       'Autoregressive sequence modeling project utilizing gated LSTM cells to overcome vanishing gradients in multi-step next-word prediction.',
   },
   {
-    id: 'my-portfolio-v1',
+    id: 'my-portfolio-v2',
     repoName: 'My-Portfolio',
-    title: 'Personal Portfolio v1 (Legacy Build)',
+    title: 'Personal Portfolio v2 — Next.js 14 AI-Agent Edition',
     category: 'Full-Stack & Systems',
     visibility: 'Public',
     featured: false,
     year: '2026',
-    language: 'JavaScript',
+    language: 'TypeScript',
     repoUrl: 'https://github.com/Zahir-Ahmad9897/My-Portfolio',
-    stack: ['JavaScript', 'HTML5', 'CSS3'],
+    stack: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Groq', 'Gemini'],
     summary:
-      'First-generation static developer portfolio prior to the Next.js 14 editorial & AI-agent architecture.',
+      'Current editorial-design portfolio with an embedded knowledge-grounded AI agent (Groq Llama 3.3 / Gemini 2.5 Flash fallback) showcasing all 30 repositories.',
     deepContext:
-      'Initial personal portfolio site showcasing early web development and machine learning projects.',
+      'The live production portfolio at https://github.com/Zahir-Ahmad9897/My-Portfolio — built with Next.js 14, TypeScript, Tailwind CSS, and an edge-runtime AI chat agent backed by Groq Llama-3.3-70b with Gemini 2.5 Flash as fallback.',
   },
   {
     id: 'research-paper-summarizer',

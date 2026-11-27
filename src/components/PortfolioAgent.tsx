@@ -95,7 +95,7 @@ export default function PortfolioAgent({
               <Bot className="h-5 w-5 text-gold" />
               <div>
                 <h3 className="font-serif text-sm font-semibold tracking-wide">
-                  Zahir Ahmad • AI Knowledge Agent
+                  Zahir Ahmad &bull; AI Knowledge Agent
                 </h3>
                 <p className="text-[11px] text-ivory/65">
                   Grounded in 30 Repos, Resume &amp; Research KB
@@ -113,7 +113,7 @@ export default function PortfolioAgent({
           <div className="flex-1 space-y-3.5 overflow-y-auto bg-alabaster/70 p-4 text-sm">
             {messages.map((m, i) => (
               <div
-                key={i}
+                key={`${m.role}-${i}`}
                 className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div

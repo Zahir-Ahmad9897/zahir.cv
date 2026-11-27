@@ -2,12 +2,15 @@
 
 import Image from 'next/image';
 import { ArrowDownRight, Bot } from 'lucide-react';
+import { useState } from 'react';
 
 interface HeroProps {
   onOpenAgent: () => void;
 }
 
 export default function Hero({ onOpenAgent }: HeroProps) {
+  const [imgError, setImgError] = useState(false);
+
   return (
     <section className="hero-radial border-b border-sand/70 py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 md:grid-cols-12">
@@ -54,13 +57,21 @@ export default function Hero({ onOpenAgent }: HeroProps) {
         <div className="flex justify-center md:col-span-5 md:justify-end">
           <div className="relative h-72 w-72 rounded-full border-8 border-ivory bg-cream p-1.5 shadow-editorial sm:h-80 sm:w-80">
             <div className="relative h-full w-full overflow-hidden rounded-full border border-sand">
-              <Image
-                src="/zahir-portrait.jpg"
-                alt="Zahir Ahmad — AI/ML Engineer"
-                fill
-                priority
-                className="object-cover object-top"
-              />
+              {imgError ? (
+                /* Fallback avatar when portrait is missing */
+                <div className="flex h-full w-full items-center justify-center bg-cream">
+                  <span className="font-serif text-6xl font-semibold text-gold/60">ZA</span>
+                </div>
+              ) : (
+                <Image
+                  src="/zahir-portrait.jpg"
+                  alt="Zahir Ahmad — AI/ML Engineer"
+                  fill
+                  priority
+                  className="object-cover object-top"
+                  onError={() => setImgError(true)}
+                />
+              )}
             </div>
           </div>
         </div>
