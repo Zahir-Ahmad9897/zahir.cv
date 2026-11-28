@@ -4,7 +4,7 @@ import { PROFILE_KB } from '@/data/kb';
 
 export default function About() {
   const highlights = [
-    '30 Engineered AI, CV & Web Repositories',
+    'Engineered AI, Computer Vision & Full-Stack Systems',
     'Harvard HSIL & Google Antigravity Hackathon Builder',
     'Fall 2027 MS Applicant (AI4SE / SE4AI)',
     'Fluent in English, Urdu & Pashto',

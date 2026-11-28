@@ -15,7 +15,7 @@ export default function Footer() {
 
         <div className="flex items-center gap-6 text-zinc-400">
           <a href={PROFILE_KB.github} target="_blank" rel="noreferrer" className="transition hover:text-gold">
-            GitHub (30 Repos)
+            GitHub
           </a>
           <a href={PROFILE_KB.linkedin} target="_blank" rel="noreferrer" className="transition hover:text-gold">
             LinkedIn

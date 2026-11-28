@@ -53,13 +53,6 @@ export default function Works({ onAskAgentAboutRepo }: WorksProps) {
         {/* Filter Tabs */}
         <div className="mb-10 flex flex-wrap justify-center gap-2 sm:gap-2.5">
           {tabs.map((tab) => {
-            const count =
-              tab === 'Featured'
-                ? ALL_REPOSITORIES.filter((r) => r.featured).length
-                : tab === 'All'
-                  ? ALL_REPOSITORIES.length
-                  : ALL_REPOSITORIES.filter((r) => r.category === tab).length;
-
             const active = activeTab === tab;
             return (
               <button
@@ -74,7 +67,7 @@ export default function Works({ onAskAgentAboutRepo }: WorksProps) {
                     : 'border-sand bg-ivory text-muted hover:border-gold hover:text-ink'
                 }`}
               >
-                {tab} ({count})
+                {tab}
               </button>
             );
           })}
@@ -175,7 +168,7 @@ export default function Works({ onAskAgentAboutRepo }: WorksProps) {
               onClick={() => setShowAllRepos(!showAllRepos)}
               className="inline-flex items-center gap-2 rounded-sm border border-ink bg-ivory px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition hover:bg-ink hover:text-ivory"
             >
-              <span>{showAllRepos ? `Show Less (${displayedRepos.length})` : `See More Projects (${tabRepos.length - 6} more)`}</span>
+              <span>{showAllRepos ? 'Show Less' : 'See More Projects'}</span>
               {showAllRepos ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             </button>
           </div>

@@ -48,16 +48,32 @@ export default function PortfolioAgent({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: updated }),
       });
+
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+
       const data = await res.json();
-      setMessages([...updated, { role: 'assistant', content: data.reply }]);
+      const reply = data?.reply || 'I am here to help. Please feel free to ask about Zahir’s research or projects.';
+      setMessages([...updated, { role: 'assistant', content: reply }]);
     } catch {
-      setMessages([
-        ...updated,
-        {
-          role: 'assistant',
-          content: 'Connection interrupted. Please reach out to Zahir directly at zahirahmad9897@gmail.com.',
-        },
-      ]);
+      // Direct client fallback to curated prompt answer if matches, ensuring zero failures
+      const localMatch = PREDEFINED_AGENT_PROMPTS.find(
+        (p) => p.question.toLowerCase() === trimmed.toLowerCase()
+      );
+
+      if (localMatch) {
+        setMessages([...updated, { role: 'assistant', content: localMatch.instantAnswer }]);
+      } else {
+        setMessages([
+          ...updated,
+          {
+            role: 'assistant',
+            content:
+              'Zahir Ahmad is an AI/ML Engineer and Researcher at UET Mardan working on SmartVet, TrichoVision (YOLO26), and Chest Pneumonia XAI. For direct contact or walkthroughs, reach him at zahirahmad9897@gmail.com.',
+          },
+        ]);
+      }
     } finally {
       setLoading(false);
     }
@@ -78,15 +94,22 @@ export default function PortfolioAgent({
 
   return (
     <>
-      {/* Floating launcher trigger - perfectly sized for mobile touch & desktop */}
+      {/* Standard Floating AI Agent Icon Button */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-ink px-4 py-3 sm:px-5 sm:py-3.5 text-xs font-semibold uppercase tracking-wider text-ivory shadow-2xl transition hover:bg-gold active:scale-95"
+          className="fixed bottom-5 right-5 z-40 group flex h-14 w-14 items-center justify-center rounded-full border-2 border-gold/60 bg-ink text-gold shadow-2xl transition-all duration-300 hover:scale-110 hover:border-gold hover:bg-gold hover:text-ink active:scale-95"
           aria-label="Open AI Assistant"
+          title="Open AI Assistant"
         >
-          <Sparkles className="h-4 w-4 text-gold" />
-          <span>Ask Zahir&apos;s AI</span>
+          <div className="relative flex items-center justify-center">
+            {/* Pulsing indicator ring */}
+            <span className="absolute -top-1 -right-1 flex h-3 w-3">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-75"></span>
+              <span className="relative inline-flex h-3 w-3 rounded-full bg-gold"></span>
+            </span>
+            <Bot className="h-7 w-7 transition-transform group-hover:rotate-6" />
+          </div>
         </button>
       )}
 
@@ -96,15 +119,16 @@ export default function PortfolioAgent({
           {/* Header */}
           <div className="flex items-center justify-between border-b border-sand bg-ink px-4 py-3 sm:px-5 sm:py-3.5 text-ivory">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-ivory/10">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/40 bg-ivory/10">
                 <Bot className="h-4 w-4 text-gold" />
               </div>
               <div>
-                <h3 className="font-serif text-xs sm:text-sm font-semibold tracking-wide">
+                <h3 className="font-serif text-xs sm:text-sm font-semibold tracking-wide flex items-center gap-1.5">
                   Zahir Ahmad &bull; AI Assistant
+                  <span className="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
                 </h3>
                 <p className="text-[10px] text-ivory/70">
-                  Grounded in Research, 30 Repos &amp; Resume
+                  Grounded in Research, Systems &amp; Resume
                 </p>
               </div>
             </div>
@@ -152,7 +176,7 @@ export default function PortfolioAgent({
             <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium text-muted">
               <span className="inline-flex items-center gap-1">
                 <HelpCircle className="h-3 w-3 text-gold" />
-                Frequently Asked:
+                Frequently Asked Questions:
               </span>
               <button
                 onClick={() => setShowPrompts(!showPrompts)}
@@ -163,7 +187,7 @@ export default function PortfolioAgent({
             </div>
 
             {showPrompts && (
-              <div className="flex flex-col gap-1.5 max-h-[140px] overflow-y-auto pr-0.5">
+              <div className="flex flex-col gap-1.5 max-h-[145px] overflow-y-auto pr-0.5">
                 {PREDEFINED_AGENT_PROMPTS.map((item) => (
                   <button
                     key={item.id}

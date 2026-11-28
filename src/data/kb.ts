@@ -39,7 +39,7 @@ export const PROFILE_KB = {
   },
   researchFocus: [
     'SmartVet: Offline cattle disease diagnostic VQA using INT4 quantized Small Vision-Language Models (Qwen-VL) with Urdu and Pashto local language support.',
-    'TrichoVision: High-precision YOLOv8 tiled-inference automated egg counting system for biological pest control with the Agriculture Dept. Bio-Lab Mardan.',
+    'TrichoVision: High-precision YOLO26 tiled-inference automated egg counting system for biological pest control with the Agriculture Dept. Bio-Lab Mardan.',
     'Chest Pneumonia XAI: Comprehensive explainable AI benchmark evaluating 8 deep architectures (CNNs & Big Transfer) using Grad-CAM, Grad-CAM++, and LIME interpretability.',
   ],
   leadershipAndHonors: [
@@ -64,7 +64,7 @@ export const PROFILE_KB = {
       org: 'UET Mardan & Agriculture Dept. Bio-Lab Mardan',
       period: '2025 – Present',
       details:
-        'Leading 3 core research systems: SmartVet (supervised by Prof. Dr. Sadaqat Jan), TrichoVision for automated bio-lab counting, and Chest Pneumonia XAI clinical auditing benchmark.',
+        'Leading 3 core research systems: SmartVet (supervised by Prof. Dr. Sadaqat Jan), TrichoVision with YOLO26 for automated bio-lab counting, and Chest Pneumonia XAI clinical auditing benchmark.',
     },
     {
       role: 'President — Southern Students Society (SSS)',
@@ -83,7 +83,7 @@ export const PROFILE_KB = {
   ],
   skills: {
     aiAndVision: [
-      { name: 'Computer Vision (YOLOv8/v11, ArcFace, OpenCV, Tiled Inference)', level: 95 },
+      { name: 'Computer Vision (YOLO26, YOLOv8/v11, ArcFace, OpenCV, Tiled Inference)', level: 95 },
       { name: 'Generative AI, VLMs & Model Quantization (Qwen-VL, INT4/PTQ/QAT)', level: 92 },
       { name: 'Agentic AI & RAG (LangGraph, Google ADK, Groq, LangSmith)', level: 90 },
       { name: 'Deep Learning & XAI (PyTorch, TensorFlow, Grad-CAM, LIME)', level: 88 },
@@ -96,13 +96,13 @@ export const PROFILE_KB = {
     ],
     coreTools: [
       'PyTorch',
+      'YOLO26',
       'Next.js 14',
       'TypeScript',
       'FastAPI',
       'LangGraph',
       'Google ADK',
       'OpenCV',
-      'YOLOv8 / v11',
       'Docker',
       'n8n',
       'Supabase',
@@ -111,9 +111,9 @@ export const PROFILE_KB = {
   },
 };
 
-// 6 Core Featured Projects on main UI, rest loaded under 'Show More'
+// 6 Core Featured Projects on main UI (SmartVet, TrichoVision with YOLO26, Chest X-Ray XAI, CIRO, irid.ai, KISAN-Ai)
 export const ALL_REPOSITORIES: ProjectItem[] = [
-  // 1. Research Project 1
+  // 1. Research Project 1: SmartVet
   {
     id: 'smartvet',
     repoName: 'SMARTVET',
@@ -131,7 +131,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     deepContext:
       'SmartVet is Zahir Ahmad’s primary BS Final Year Research Project at UET Mardan supervised by Prof. Dr. Sadaqat Jan. It builds a specialized multi-modal VQA dataset and an INT4 quantized Small Vision-Language Model (SVLM) pipeline leveraging Qwen backbones to identify Lumpy Skin Disease (LSD), Foot-and-Mouth Disease (FMD), and bovine ocular disorders offline on edge devices with Urdu and Pashto reasoning.',
   },
-  // 2. Research Project 2
+  // 2. Research Project 2: TrichoVision (using YOLO26)
   {
     id: 'trichovision',
     repoName: 'Trichogramma-Egg-Counting',
@@ -143,13 +143,13 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     year: '2026',
     language: 'TypeScript',
     repoUrl: null,
-    stack: ['YOLOv8 Tiled Inference', 'FastAPI', 'Next.js', 'IoT DHT22/SHT31'],
+    stack: ['YOLO26 Tiled Inference', 'FastAPI', 'Next.js', 'IoT DHT22/SHT31'],
     summary:
-      'Research collaboration with Agriculture Dept. Bio-Lab Mardan: high-resolution tiled YOLOv8 micro-egg detection paired with an automated annotation studio.',
+      'Research collaboration with Agriculture Dept. Bio-Lab Mardan: high-precision tiled YOLO26 micro-egg detection paired with an automated annotation studio.',
     deepContext:
-      'Engineered in direct partnership with the Agriculture Department Bio-Lab in Mardan for biological pest control. Employs tiled high-resolution YOLOv8 inference to automate counting of microscopic Trichogramma chilonis parasitoid eggs on host cards, complete with an interactive Next.js/FastAPI studio and IoT microclimate telemetry.',
+      'Engineered in direct partnership with the Agriculture Department Bio-Lab in Mardan for biological pest control. Employs tiled high-resolution YOLO26 inference to automate counting of microscopic Trichogramma chilonis parasitoid eggs on host cards, complete with an interactive Next.js/FastAPI studio and IoT microclimate telemetry.',
   },
-  // 3. Research Project 3
+  // 3. Research Project 3: Chest Pneumonia XAI
   {
     id: 'chest-xray-xai',
     repoName: 'Chest-Xray-Prediction-XAI',
@@ -167,7 +167,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     deepContext:
       'Academic research study comparing 8 deep convolutional and Big Transfer (BiT) architectures on chest pneumonia radiographs, auditing clinical saliency faithfulness using Grad-CAM, Grad-CAM++, and LIME interpretability techniques to verify model decision bounds.',
   },
-  // 4. Flagship Open Source Agentic Project
+  // 4. Flagship Open Source Agentic Project: CIRO
   {
     id: 'ciro',
     repoName: 'CIRO',
@@ -184,7 +184,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     deepContext:
       'Developed during the #AISeekho 2026 Google Antigravity Hackathon. CIRO coordinates 9 specialized AI agents via Google ADK and Gemini to detect emerging crises, allocate relief resources, stream live agent telemetry logs, and render an interactive crisis map.',
   },
-  // 5. Flagship Biometric Security Project
+  // 5. Flagship Biometric Security Project: irid.ai
   {
     id: 'irid-ai',
     repoName: 'irid.ai',
@@ -201,24 +201,40 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     deepContext:
       'Enterprise biometric security system featuring iResNet + ArcFace embeddings optimized via Quantization-Aware Training (QAT), known-vs-unknown face verification, passive anti-spoofing liveness checks, and timetable generation. Informed technical advisory to KP IT Board.',
   },
-  // 6. Flagship Full-Stack Production Utility
+  // 6. Flagship Agricultural Advisory: KISAN-Ai (replaces MailFilter in top 6)
+  {
+    id: 'kisan-ai',
+    repoName: 'KISAN-Ai',
+    title: 'KISAN-Ai — Agricultural Advisory Assistant',
+    category: 'Agentic & GenAI',
+    visibility: 'Public',
+    featured: true,
+    year: '2026',
+    language: 'Python',
+    repoUrl: 'https://github.com/Zahir-Ahmad9897/KISAN-Ai',
+    stack: ['Python', 'RAG', 'LLM Agents', 'AgriTech'],
+    summary:
+      'Localized agronomy assistant providing crop disease guidance, pest advisories, and seasonal farming recommendations.',
+    deepContext:
+      'AI-driven agricultural support system tailored to regional crop management, localized pest diagnostics, and accessible agronomic guidance for farmers.',
+  },
+  // Remaining Projects (Loaded under 'See More Projects')
   {
     id: 'mailfilter',
     repoName: 'MailFileter',
     title: 'MailFilter Studio — High-Throughput Lead & Domain Cleaner',
     category: 'Full-Stack & Systems',
     visibility: 'Public',
-    featured: true,
+    featured: false,
     year: '2026',
     language: 'TypeScript',
     repoUrl: 'https://github.com/Zahir-Ahmad9897/MailFileter',
     stack: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     summary:
-      'Zero-friction web utility for high-speed domain segmentation, provider filtering (Gmail, Yahoo, Outlook), and lead deduplication.',
+      'Zero-friction web utility for high-speed domain segmentation, provider filtering, and lead deduplication.',
     deepContext:
-      'MailFilter Studio is a Next.js 14 and TypeScript application built with low-cognitive-load UI principles to parse, filter, deduplicate, and export large email lead lists across major enterprise domains.',
+      'MailFilter Studio is a Next.js 14 and TypeScript application built with low-cognitive-load UI principles to parse, filter, deduplicate, and export large email lead lists.',
   },
-  // Remaining 24 Projects (Loaded seamlessly in Show More / All)
   {
     id: 'zahir-cv-portfolio',
     repoName: 'zahir.cv',
@@ -231,7 +247,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     repoUrl: 'https://github.com/Zahir-Ahmad9897/zahir.cv',
     stack: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Groq', 'Gemini'],
     summary:
-      'Current live production portfolio with embedded AI assistant, dual light/dark editorial theme, and comprehensive project archive.',
+      'Production portfolio with embedded AI assistant, dual light/dark editorial theme, and engineering archive.',
     deepContext:
       'Production portfolio site featuring responsive editorial aesthetics, dual theme switching with zero FOUC, edge runtime API chat route with Groq Llama 3.3 and Gemini fallback.',
   },
@@ -247,7 +263,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     repoUrl: 'https://github.com/Zahir-Ahmad9897/Face-Recognition-attendance-system-using-ArcFace',
     stack: ['PyTorch', 'ArcFace', 'MTCNN', 'Flask', 'JWT'],
     summary:
-      '92% accurate edge biometric attendance pipeline deployed on Raspberry Pi and Jetson Nano with automated reports.',
+      '92% accurate edge biometric attendance pipeline deployed on Raspberry Pi and Jetson Nano.',
     deepContext:
       'Edge-deployed facial recognition attendance system utilizing MTCNN alignment and ArcFace embeddings on Raspberry Pi and NVIDIA Jetson Nano hardware.',
   },
@@ -265,7 +281,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     summary:
       'Constraint-programming solver automating conflict-free university lecture and lab scheduling.',
     deepContext:
-      'Automated course timetable generator powered by Google OR-Tools CP-SAT constraint satisfaction modeling to eliminate faculty overlaps and room collisions.',
+      'Automated course timetable generator powered by Google OR-Tools CP-SAT constraint satisfaction modeling to eliminate overlaps.',
   },
   {
     id: 'intelligence-chatbot-langgraph',
@@ -279,25 +295,9 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     repoUrl: 'https://github.com/Zahir-Ahmad9897/Intelligence-Chatbot-LangGraph',
     stack: ['LangGraph', 'Python', 'Stateful Memory', 'Tool Calling'],
     summary:
-      'Cyclic graph-based conversational AI agent supporting persistent thread checkpoints and conditional tool routing.',
+      'Cyclic graph-based conversational AI agent supporting persistent thread checkpoints.',
     deepContext:
-      'Stateful agentic chatbot built with LangGraph featuring cyclical reasoning loops, tool execution nodes, and persistent conversational state.',
-  },
-  {
-    id: 'kisan-ai',
-    repoName: 'KISAN-Ai',
-    title: 'KISAN-Ai — Agricultural Advisory Assistant',
-    category: 'Agentic & GenAI',
-    visibility: 'Public',
-    featured: false,
-    year: '2026',
-    language: 'Python',
-    repoUrl: 'https://github.com/Zahir-Ahmad9897/KISAN-Ai',
-    stack: ['Python', 'RAG', 'LLM', 'AgriTech'],
-    summary:
-      'Localized agronomy assistant providing crop disease guidance and seasonal farming recommendations.',
-    deepContext:
-      'AI-driven agricultural support system tailored to regional crop management, pest advisories, and farmer accessibility.',
+      'Stateful agentic chatbot built with LangGraph featuring cyclical reasoning loops and persistent conversational state.',
   },
   {
     id: 'memtracker',
@@ -327,9 +327,9 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     repoUrl: 'https://github.com/Zahir-Ahmad9897/Modular-CV-Classifier-ONNX-PTQ',
     stack: ['PyTorch', 'ONNX Runtime', 'INT8 PTQ', 'Edge AI'],
     summary:
-      'End-to-end training and INT8 post-training quantization pipeline exporting vision backbones to low-latency ONNX graphs.',
+      'Training and INT8 post-training quantization pipeline exporting vision backbones to low-latency ONNX graphs.',
     deepContext:
-      'Modular computer vision classification benchmark demonstrating PyTorch-to-ONNX export and INT8 Post-Training Quantization (PTQ) for CPU and edge inference acceleration.',
+      'Modular computer vision classification benchmark demonstrating PyTorch-to-ONNX export and INT8 Post-Training Quantization (PTQ).',
   },
   {
     id: 'agent-tracking-langsmith',
@@ -345,7 +345,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     summary:
       'Instrumentation pipeline capturing token latency, tool-call traces, and regression metrics.',
     deepContext:
-      'Observability and evaluation setup using LangSmith to trace multi-step LLM chains and measure latency bottlenecks.',
+      'Observability and evaluation setup using LangSmith to trace multi-step LLM chains and measure latency.',
   },
   {
     id: 'agenticai-langgraph',
@@ -359,9 +359,9 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     repoUrl: 'https://github.com/Zahir-Ahmad9897/AgenticAi-Using-LangGraph',
     stack: ['LangGraph', 'Multi-Agent', 'Supervisor Routing'],
     summary:
-      'Reference architectures for hierarchical supervisor-worker agent delegation and reflection loops.',
+      'Reference architectures for hierarchical supervisor-worker agent delegation.',
     deepContext:
-      'Experimental notebooks implementing multi-agent coordination topologies including supervisor routing and self-critique reflection.',
+      'Experimental notebooks implementing multi-agent coordination topologies including supervisor routing and reflection.',
   },
   {
     id: 'research-paper-summarizer',
@@ -375,9 +375,9 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     repoUrl: 'https://github.com/Zahir-Ahmad9897/Research-paper-summarizer',
     stack: ['FastAPI', 'LangChain', 'Groq Llama-3.3', 'PyMuPDF', 'RAG'],
     summary:
-      'Automated arXiv literature miner extracting 18 structured comparative metrics per PDF with Groq inference.',
+      'Automated arXiv literature miner extracting 18 structured comparative metrics per PDF.',
     deepContext:
-      'Autonomous research synthesis tool that queries arXiv, parses PDFs with PyMuPDF, and uses LangChain + Groq (Llama 3.3) to extract 18 structured technical fields into comparative tables.',
+      'Autonomous research synthesis tool that queries arXiv, parses PDFs, and extracts structured technical matrices.',
   },
   {
     id: 'devstack-ai-startup',
@@ -391,9 +391,9 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     repoUrl: null,
     stack: ['Next.js', 'AI Agents', 'SaaS Architecture'],
     summary:
-      'Proprietary full-stack AI service starter and client delivery architecture for automated business workflows.',
+      'Proprietary full-stack AI service starter and client delivery architecture.',
     deepContext:
-      'Private full-stack startup codebase integrating multi-tenant client portals with automated AI service pipelines.',
+      'Private full-stack startup codebase integrating multi-tenant client portals with automated AI pipelines.',
   },
   {
     id: 'trustfund',
@@ -425,7 +425,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     summary:
       'End-to-end word embedding and SimpleRNN sentiment classifier trained on the IMDB 50k corpus.',
     deepContext:
-      'Deep learning NLP pipeline implementing tokenization, sequence padding, learned embeddings, and recurrent classification on IMDB reviews.',
+      'Deep learning NLP pipeline implementing tokenization, sequence padding, learned embeddings, and classification.',
   },
   {
     id: 'lstm-next-word',
@@ -441,7 +441,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     summary:
       'Stacked LSTM sequence generator trained on n-gram sliding windows for predictive text completion.',
     deepContext:
-      'Autoregressive sequence modeling project utilizing gated LSTM cells to overcome vanishing gradients in multi-step next-word prediction.',
+      'Autoregressive sequence modeling project utilizing gated LSTM cells to overcome vanishing gradients.',
   },
   {
     id: 'gpt-bert-scratch',
@@ -457,7 +457,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     summary:
       'First-principles PyTorch implementations of bidirectional BERT and autoregressive GPT decoders.',
     deepContext:
-      'Clean-room PyTorch implementations of BERT (Masked Language Modeling + Next Sentence Prediction) and GPT (causal masked self-attention) written from scratch without high-level wrappers.',
+      'Clean-room PyTorch implementations of BERT and GPT written from scratch without high-level wrappers.',
   },
   {
     id: 'transformer-scratch',
@@ -473,7 +473,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     summary:
       'Ground-up implementation of scaled dot-product attention and encoder-decoder stacks.',
     deepContext:
-      'From-scratch PyTorch implementation of the original Vaswani et al. Transformer architecture including multi-head attention and layer normalization.',
+      'From-scratch PyTorch implementation of the original Vaswani et al. Transformer architecture.',
   },
   {
     id: 'cv-classification-detection-seg',
@@ -490,7 +490,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     summary:
       'Computer vision benchmark spanning image classification, bounding-box detection, and pixel segmentation.',
     deepContext:
-      'Multi-paradigm computer vision codebase uniting classification backbones, real-time object detectors, and semantic segmentation models.',
+      'Multi-paradigm computer vision codebase uniting classification backbones, detectors, and segmentation.',
   },
   {
     id: 'cv-face-detection',
@@ -504,7 +504,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     repoUrl: 'https://github.com/Zahir-Ahmad9897/Computer_Vision_Face_detection',
     stack: ['OpenCV', 'MTCNN', 'Python', 'Real-Time Inference'],
     summary:
-      'Low-latency facial bounding-box detection and landmark alignment pipeline for downstream biometrics.',
+      'Low-latency facial bounding-box detection and landmark alignment pipeline.',
     deepContext:
       'Real-time face detection and facial landmark extraction module built with OpenCV and cascade/MTCNN detectors.',
   },
@@ -522,7 +522,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     summary:
       'Lightweight MobileNet classifier trained on Roboflow-annotated facial dermatology imagery.',
     deepContext:
-      'Transfer-learning vision model leveraging depthwise separable convolutions in MobileNet to classify facial skin conditions.',
+      'Transfer-learning vision model leveraging depthwise separable convolutions in MobileNet.',
   },
   {
     id: 'ann-regression-salary',
@@ -554,7 +554,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     summary:
       'Binary classification neural network identifying high-risk customer attrition.',
     deepContext:
-      'Tabular deep learning classifier utilizing dropout regularization and Adam optimization to forecast customer churn.',
+      'Tabular deep learning classifier utilizing dropout regularization and Adam optimization.',
   },
   {
     id: 'genai-basic-projects',
@@ -570,7 +570,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     summary:
       'Modular collection of document Q&A, semantic chunking, and prompt chaining implementations.',
     deepContext:
-      'Foundational Generative AI notebooks covering embeddings, vector similarity retrieval, and structured output parsing.',
+      'Foundational Generative AI notebooks covering embeddings, vector similarity retrieval, and parsing.',
   },
   {
     id: 'university-projects',
@@ -586,7 +586,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     summary:
       'Collection of undergraduate software engineering lab systems and portals at UET Mardan.',
     deepContext:
-      'Repository of academic software engineering deliverables covering relational schema design and authentication.',
+      'Relational schema design, authentication, and server-side web engineering projects.',
   },
   {
     id: 'github-profile-readme',
@@ -602,7 +602,7 @@ export const ALL_REPOSITORIES: ProjectItem[] = [
     summary:
       'Dynamic GitHub profile configuration highlighting AI/ML and engineering metrics.',
     deepContext:
-      'Profile README repository documenting technical stack, research focus, and open-source projects.',
+      'Profile documentation covering technical stack, research focus, and open-source projects.',
   },
 ];
 
@@ -613,8 +613,8 @@ export const PREDEFINED_AGENT_PROMPTS = [
     instantAnswer: `Zahir Ahmad is a **7th-semester BS Computer Software Engineering** student at **UET Mardan** (CGPA **3.25/4.00**, graduating 2027) and President of the Southern Students Society (SSS).
 
 He is an **AI/ML Engineer, Computer Vision Researcher, and Full-Stack Developer** specializing in:
-- **3 Core Research Projects:** SmartVet (Offline VLM), TrichoVision (Microscopic Tiled CV), and Chest Pneumonia XAI.
-- **Agentic & GenAI Systems:** Multi-agent architectures (CIRO 9-Agent), LangGraph, and RAG pipelines.
+- **3 Core Research Projects:** SmartVet (Offline VLM), TrichoVision (Microscopic Tiled YOLO26), and Chest Pneumonia XAI.
+- **Agentic & GenAI Systems:** Multi-agent architectures (CIRO 9-Agent), LangGraph, and RAG systems like KISAN-Ai.
 - **Full-Stack Engineering:** High-performance Next.js 14, TypeScript, FastAPI, and Docker deployments.
 - **Future Direction:** Preparing Fall 2027 MS applications in **AI for Software Engineering (AI4SE / SE4AI)**.`,
   },
@@ -625,11 +625,11 @@ He is an **AI/ML Engineer, Computer Vision Researcher, and Full-Stack Developer*
 
 1. **SmartVet (FYP — Private):**
    - **Focus:** Offline-capable quantized Small Vision-Language Model (Qwen-VL INT4) diagnosing cattle diseases (Lumpy Skin Disease, Foot-and-Mouth Disease, Pinkeye).
-   - **Innovation:** Native bilingual reasoning in **Urdu and Pashto** directly on resource-constrained mobile hardware. Supervised by **Prof. Dr. Sadaqat Jan**.
+   - **Innovation:** Native bilingual reasoning in **Urdu and Pashto** directly on mobile hardware. Supervised by **Prof. Dr. Sadaqat Jan**.
 
 2. **TrichoVision (Bio-Lab Collaboration — Private):**
-   - **Focus:** High-resolution **tiled YOLOv8 inference** for automated counting of microscopic *Trichogramma chilonis* eggs on host cards.
-   - **Impact:** Engineered in collaboration with the **Agriculture Dept. Bio-Lab in Mardan** for biological pest control, paired with an interactive Next.js/FastAPI studio and IoT microclimate telemetry.
+   - **Focus:** High-precision **tiled YOLO26 inference** for automated counting of microscopic *Trichogramma chilonis* eggs on host cards.
+   - **Impact:** Built with the **Agriculture Dept. Bio-Lab Mardan** for biological pest control, paired with an interactive Next.js/FastAPI studio and IoT microclimate telemetry.
 
 3. **Chest Pneumonia XAI Benchmark (Research Manuscript — Private):**
    - **Focus:** Systematic auditing of **8 deep architectures** (CNN backbones and Big Transfer / BiT models) on pneumonia radiographs.
@@ -649,7 +649,7 @@ His research direction explores:
     id: 'freelance-hire',
     question: 'Can I hire Zahir for freelance AI or Full-Stack work?',
     instantAnswer: `**Yes.** Zahir is actively available for contract and freelance engineering roles across:
-- **Computer Vision & VLM Pipelines:** YOLOv8/v11, edge quantization, document/image parsing.
+- **Computer Vision & VLM Pipelines:** YOLO26, edge quantization, document/image parsing.
 - **Agentic AI & RAG:** Multi-agent workflows with LangGraph, Google ADK, and Groq/Gemini LLM integrations.
 - **Full-Stack Apps:** Fast, production-ready Next.js 14 and FastAPI web platforms.
 
@@ -691,7 +691,7 @@ export function buildSystemPrompt(userQuery: string): string {
     .join('\n');
 
   return `You are Zahir Ahmad's official AI Portfolio Assistant.
-Your goal is to answer questions about Zahir Ahmad, his 3 main research projects (SmartVet, TrichoVision, Chest Pneumonia XAI), his open-source work, technical skills, and Fall 2027 MS research plans accurately, professionally, and concisely.
+Your goal is to answer questions about Zahir Ahmad, his 3 main research projects (SmartVet, TrichoVision with YOLO26, Chest Pneumonia XAI), his open-source work (CIRO, KISAN-Ai), technical skills, and Fall 2027 MS research plans accurately, professionally, and concisely.
 
 CORE IDENTITY & FACTS ABOUT ZAHIR:
 - Name: ${PROFILE_KB.name} | Location: ${PROFILE_KB.location}
@@ -699,9 +699,9 @@ CORE IDENTITY & FACTS ABOUT ZAHIR:
 - Leadership: ${PROFILE_KB.leadershipAndHonors[0]}
 - 3 Core Research Projects:
   1) SmartVet: Offline cattle disease diagnostic VLM (Qwen-VL INT4) with Urdu & Pashto VQA, supervised by Prof. Dr. Sadaqat Jan.
-  2) TrichoVision: High-res tiled YOLOv8 micro-egg counter with Agriculture Dept. Bio-Lab Mardan + IoT sensors.
+  2) TrichoVision: High-precision tiled YOLO26 micro-egg counter with Agriculture Dept. Bio-Lab Mardan + IoT sensors.
   3) Chest Pneumonia XAI: 8-model CNN & BiT benchmark with Grad-CAM, Grad-CAM++, and LIME interpretability.
-- Open Source Highlights: CIRO (9-agent crisis response built with Google ADK), MailFilter Studio (Next.js 14).
+- Key Flagship Systems: CIRO (9-agent crisis response built with Google ADK), KISAN-Ai (Agricultural advisory RAG assistant), irid.ai (biometric security).
 - MS Research: Fall 2027 applications focused on AI4SE (AI for Software Engineering) and SVLM edge reliability.
 - Contact: Email ${PROFILE_KB.email} | Phone ${PROFILE_KB.phone} | GitHub ${PROFILE_KB.github} | LinkedIn ${PROFILE_KB.linkedin}
 
@@ -709,8 +709,9 @@ RELEVANT PROJECT REPOSITORIES:
 ${repoContext}
 
 STRICT INSTRUCTIONS:
-1. Speak in first/third person as Zahir's AI Assistant ("Zahir is...", "He developed...").
-2. Answer specifically based on the facts above. If asked about his research, highlight SmartVet, TrichoVision, and Chest Pneumonia XAI.
+1. Speak as Zahir's official AI Assistant.
+2. Answer specifically based on the verified facts above. If asked about research, highlight SmartVet, TrichoVision (using YOLO26), and Chest Pneumonia XAI.
 3. Keep answers crisp, structured with bullet points and bold highlights, typically under 150 words.
-4. For private research repositories, explain that code walkthroughs can be scheduled by emailing ${PROFILE_KB.email}.`;
+4. For private research repositories, explain that code walkthroughs can be scheduled by emailing ${PROFILE_KB.email}.
+5. Do NOT refer to any specific repository count (do not say "30 repositories").`;
 }
