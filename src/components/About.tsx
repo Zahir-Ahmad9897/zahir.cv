@@ -27,7 +27,7 @@ export default function About() {
                 src="/zahir-portrait.jpg"
                 alt="Zahir Ahmad Portrait"
                 fill
-                className="object-cover object-top grayscale transition duration-500 hover:grayscale-0"
+                className="object-cover object-top transition duration-500 hover:scale-105"
               />
             </div>
           </div>

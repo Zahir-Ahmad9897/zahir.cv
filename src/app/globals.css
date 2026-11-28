@@ -5,22 +5,22 @@
 @layer base {
   :root {
     /* ==========================================================================
-       LIGHT THEME VARIABLES (Warm Editorial Luxury - Aligned with reference image)
+       LIGHT THEME VARIABLES (Warm Editorial Luxury - High Contrast & Sharp Legibility)
        Edit any value here to customize the global palette in one place!
        ========================================================================== */
-    --color-alabaster: 250 248 245;  /* #FAF8F5 Main page background */
-    --color-cream: 243 239 230;      /* #F3EFE6 Warm section / pill container */
-    --color-ivory: 255 255 255;      /* #FFFFFF Card, modal & section surface */
-    --color-sand: 230 225 214;       /* #E6E1D6 Clean luxury border lines */
-    --color-ink: 24 24 27;           /* #18181B High-contrast text & primary buttons */
-    --color-muted: 87 83 78;         /* #57534E Editorial secondary body text */
-    --color-gold-rgb: 180 138 78;    /* #B48A4E Warm gold accent */
-    --color-gold-dark-rgb: 150 112 56; /* #967038 Deep gold for badges & contrast */
-    --color-obsidian: 17 17 17;      /* #111111 Deep dark contrast for footer */
+    --color-alabaster: 250 248 245;    /* #FAF8F5 Main page background */
+    --color-cream: 243 239 230;        /* #F3EFE6 Warm section / pill container */
+    --color-ivory: 255 255 255;        /* #FFFFFF Card, modal & section surface */
+    --color-sand: 220 214 200;         /* #DCD6C8 Crisp luxury border lines */
+    --color-ink: 15 15 17;             /* #0F0F11 Deep rich black for primary headings & text */
+    --color-muted: 60 54 48;           /* #3C3630 Darkened, sharp secondary text for effortless reading */
+    --color-gold-rgb: 120 75 15;       /* #784B0F Rich deep bronze-gold: high contrast for "Zahir Ahmad" & accents */
+    --color-gold-dark-rgb: 95 55 10;   /* #5F370A Deep burnished bronze for badges & accents */
+    --color-obsidian: 15 15 17;        /* #0F0F11 Deep dark contrast for footer */
 
-    --hero-radial-start: #EFE8D8;
+    --hero-radial-start: #EFE6D2;
     --hero-radial-end: #FAF8F5;
-    --shadow-color: 24 24 27;
+    --shadow-color: 15 15 17;
   }
 
   .dark {
@@ -28,15 +28,15 @@
        DARK THEME VARIABLES (Deep Obsidian Gold - High-End Luxury Dark Aesthetic)
        Edit any value here to customize the dark palette in one place!
        ========================================================================== */
-    --color-alabaster: 15 15 18;     /* #0F0F12 Deep rich background */
-    --color-cream: 23 23 28;         /* #17171C Elevated container surface */
-    --color-ivory: 29 29 36;         /* #1D1D24 Card, modal & section surface */
-    --color-sand: 45 45 55;          /* #2D2D37 Subtle dark borders */
-    --color-ink: 244 244 246;        /* #F4F4F6 Crisp primary typography */
-    --color-muted: 161 161 170;      /* #A1A1AA Clear secondary typography */
-    --color-gold-rgb: 212 175 55;    /* #D4AF37 Radiant luxury gold */
+    --color-alabaster: 15 15 18;       /* #0F0F12 Deep rich background */
+    --color-cream: 23 23 28;           /* #17171C Elevated container surface */
+    --color-ivory: 29 29 36;           /* #1D1D24 Card, modal & section surface */
+    --color-sand: 45 45 55;            /* #2D2D37 Subtle dark borders */
+    --color-ink: 244 244 246;          /* #F4F4F6 Crisp primary typography */
+    --color-muted: 161 161 170;        /* #A1A1AA Clear secondary typography */
+    --color-gold-rgb: 212 175 55;      /* #D4AF37 Radiant luxury gold */
     --color-gold-dark-rgb: 229 190 77; /* #E5BE4D High-legibility gold accent */
-    --color-obsidian: 9 9 11;        /* #09090B Deepest backdrop and footer */
+    --color-obsidian: 9 9 11;          /* #09090B Deepest backdrop and footer */
 
     --hero-radial-start: #242017;
     --hero-radial-end: #0F0F12;
