@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Bot, Send, Sparkles, X } from 'lucide-react';
+import { Bot, HelpCircle, Send, Sparkles, X } from 'lucide-react';
 import { PREDEFINED_AGENT_PROMPTS } from '@/data/kb';
 
 interface Message {
@@ -25,12 +25,12 @@ export default function PortfolioAgent({
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      content:
-        "Hello! I'm Zahir Ahmad's Knowledge-Grounded AI Assistant. Ask me anything about his 30 GitHub repositories (including SmartVet, TrichoVision, irid.ai, and CIRO), his Fall 2027 MS research plans, or freelance availability.",
+      content: 'Hi, I am AI Assistant. How can I help you?',
     },
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPrompts, setShowPrompts] = useState(true);
   const endRef = useRef<HTMLDivElement>(null);
 
   const sendMessage = async (text: string) => {
@@ -55,7 +55,7 @@ export default function PortfolioAgent({
         ...updated,
         {
           role: 'assistant',
-          content: 'Connection interrupted. Please email Zahir at zahirahmad9897@gmail.com.',
+          content: 'Connection interrupted. Please reach out to Zahir directly at zahirahmad9897@gmail.com.',
         },
       ]);
     } finally {
@@ -78,46 +78,54 @@ export default function PortfolioAgent({
 
   return (
     <>
+      {/* Floating launcher trigger - perfectly sized for mobile touch & desktop */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 rounded-full border border-gold/50 bg-ink px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-ivory shadow-2xl transition hover:bg-gold"
+          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-ink px-4 py-3 sm:px-5 sm:py-3.5 text-xs font-semibold uppercase tracking-wider text-ivory shadow-2xl transition hover:bg-gold active:scale-95"
+          aria-label="Open AI Assistant"
         >
           <Sparkles className="h-4 w-4 text-gold" />
           <span>Ask Zahir&apos;s AI</span>
         </button>
       )}
 
+      {/* Main Agent Modal - Fully Responsive across Android, iOS & Desktop screens */}
       {isOpen && (
-        <div className="fixed bottom-5 right-5 z-50 flex h-[540px] w-[calc(100vw-2.5rem)] max-w-md flex-col overflow-hidden rounded-sm border border-sand bg-ivory shadow-2xl">
-          <div className="flex items-center justify-between border-b border-sand bg-ink px-5 py-4 text-ivory">
+        <div className="fixed inset-x-2 bottom-2 z-50 flex h-[85vh] max-h-[600px] flex-col overflow-hidden rounded-md border border-sand bg-ivory shadow-2xl sm:bottom-5 sm:right-5 sm:left-auto sm:w-[420px] sm:rounded-sm">
+          {/* Header */}
+          <div className="flex items-center justify-between border-b border-sand bg-ink px-4 py-3 sm:px-5 sm:py-3.5 text-ivory">
             <div className="flex items-center gap-2.5">
-              <Bot className="h-5 w-5 text-gold" />
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-ivory/10">
+                <Bot className="h-4 w-4 text-gold" />
+              </div>
               <div>
-                <h3 className="font-serif text-sm font-semibold tracking-wide">
-                  Zahir Ahmad &bull; AI Knowledge Agent
+                <h3 className="font-serif text-xs sm:text-sm font-semibold tracking-wide">
+                  Zahir Ahmad &bull; AI Assistant
                 </h3>
-                <p className="text-[11px] text-ivory/65">
-                  Grounded in 30 Repos, Resume &amp; Research KB
+                <p className="text-[10px] text-ivory/70">
+                  Grounded in Research, 30 Repos &amp; Resume
                 </p>
               </div>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="rounded-sm p-1 text-ivory/70 hover:text-ivory"
+              className="rounded-sm p-1.5 text-ivory/70 transition hover:bg-ivory/10 hover:text-ivory"
+              aria-label="Close Assistant"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="flex-1 space-y-3.5 overflow-y-auto bg-alabaster/70 p-4 text-sm">
+          {/* Conversation Messages */}
+          <div className="flex-1 space-y-3 overflow-y-auto bg-alabaster/70 p-3 sm:p-4 text-sm">
             {messages.map((m, i) => (
               <div
                 key={`${m.role}-${i}`}
                 className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[85%] whitespace-pre-line rounded-sm px-4 py-3 text-xs leading-relaxed ${
+                  className={`max-w-[88%] whitespace-pre-line rounded-sm px-3.5 py-2.5 text-xs leading-relaxed ${
                     m.role === 'user'
                       ? 'bg-ink text-ivory'
                       : 'border border-sand bg-ivory text-ink shadow-xs'
@@ -130,46 +138,65 @@ export default function PortfolioAgent({
 
             {loading && (
               <div className="flex justify-start">
-                <div className="rounded-sm border border-sand bg-ivory px-4 py-2.5 text-xs text-muted">
-                  Querying Zahir&apos;s knowledge base...
+                <div className="inline-flex items-center gap-2 rounded-sm border border-sand bg-ivory px-3.5 py-2 text-xs text-muted">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold"></span>
+                  Refining answer with Zahir&apos;s Knowledge Base...
                 </div>
               </div>
             )}
             <div ref={endRef} />
           </div>
 
-          <div className="border-t border-sand/70 bg-ivory px-3 py-2.5">
-            <div className="flex gap-1.5 overflow-x-auto pb-1">
-              {PREDEFINED_AGENT_PROMPTS.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => sendMessage(item.question)}
-                  disabled={loading}
-                  className="shrink-0 rounded-full border border-sand bg-alabaster px-3 py-1 text-[11px] font-medium text-ink transition hover:border-gold hover:text-gold"
-                >
-                  {item.question}
-                </button>
-              ))}
+          {/* Predefined Questions - Stacked Vertically as requested */}
+          <div className="border-t border-sand/70 bg-ivory px-3 py-2 sm:px-3.5">
+            <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium text-muted">
+              <span className="inline-flex items-center gap-1">
+                <HelpCircle className="h-3 w-3 text-gold" />
+                Frequently Asked:
+              </span>
+              <button
+                onClick={() => setShowPrompts(!showPrompts)}
+                className="text-[10px] uppercase tracking-wider text-gold hover:underline"
+              >
+                {showPrompts ? 'Hide' : 'Show'}
+              </button>
             </div>
+
+            {showPrompts && (
+              <div className="flex flex-col gap-1.5 max-h-[140px] overflow-y-auto pr-0.5">
+                {PREDEFINED_AGENT_PROMPTS.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => sendMessage(item.question)}
+                    disabled={loading}
+                    className="w-full text-left rounded-sm border border-sand/80 bg-alabaster px-3 py-1.5 text-[11px] font-medium text-ink transition hover:border-gold hover:bg-cream active:bg-sand/40 disabled:opacity-50"
+                  >
+                    {item.question}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
+          {/* User Input Form */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               sendMessage(input);
             }}
-            className="flex items-center gap-2 border-t border-sand bg-ivory p-3"
+            className="flex items-center gap-2 border-t border-sand bg-ivory p-2.5 sm:p-3"
           >
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask an open question about Zahir..."
-              className="flex-1 rounded-sm border border-sand bg-alabaster px-3 py-2 text-xs text-ink outline-none focus:border-gold"
+              placeholder="Ask anything about Zahir..."
+              className="flex-1 rounded-sm border border-sand bg-alabaster px-3 py-2 text-xs text-ink outline-none transition focus:border-gold"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="rounded-sm bg-ink p-2.5 text-ivory transition hover:bg-gold disabled:opacity-40"
+              className="rounded-sm bg-ink p-2 sm:p-2.5 text-ivory transition hover:bg-gold disabled:opacity-40"
+              aria-label="Send question"
             >
               <Send className="h-3.5 w-3.5" />
             </button>
